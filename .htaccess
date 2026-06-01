@@ -1,0 +1,22 @@
+# Включить перезапись URL
+RewriteEngine On
+
+# Запретить доступ к системным папкам
+RewriteRule ^(app|database)/ - [F,L]
+
+# Разрешить доступ к статическим файлам
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Защита от доступа к .env и другим скрытым файлам
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Отключить отображение содержимого директорий
+Options -Indexes
+
+# Кодировка по умолчанию
+AddDefaultCharset UTF-8
